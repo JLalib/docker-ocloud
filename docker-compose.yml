@@ -1,0 +1,26 @@
+services:
+  opencloud:
+    image: opencloudeu/opencloud:latest
+    container_name: opencloud
+    entrypoint:
+      - /bin/sh
+    command: ["-c", "opencloud init || true; opencloud server"]
+    environment:
+      OC_URL: https://opencloud.genbyte.duckdns.org
+      OC_LOG_LEVEL: info
+      PROXY_TLS: "true"
+      OC_INSECURE: "false"
+      PROXY_ENABLE_BASIC_AUTH: "true"
+      IDM_ADMIN_PASSWORD: "admin"
+    volumes:
+      - opencloud-config:/etc/opencloud
+      - opencloud-data:/var/lib/opencloud
+    ports:
+      - "9200:9200"
+    logging:
+      driver: local
+    restart: unless-stopped
+
+volumes:
+  opencloud-config:
+  opencloud-data:
